@@ -14,7 +14,7 @@
 
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="brand" href="#top" aria-label="Mosen, back to top">
+      <a class="brand" href="#top" aria-label="Mosen, back to the start">
         <img src="assets/mosen-180.png" width="28" height="28" alt="">
         <span>Mosen</span>
       </a>
@@ -26,27 +26,46 @@
     </div>
   </header>
 
+  <!-- Side dots: one per slide (presentation style on large screens) -->
+  <nav class="dots" aria-label="Slides">
+    <a href="#top" aria-label="Start"></a>
+    <a href="#why" aria-label="Why it matters"></a>
+    <a href="#how" aria-label="Step 1: pick the models"></a>
+    <a href="#step-2" aria-label="Step 2: questions and document"></a>
+    <a href="#step-3" aria-label="Steps 3 and 4: run, compare and decide"></a>
+    <a href="#decision" aria-label="One clear decision"></a>
+    <a href="#judge" aria-label="The AI judge"></a>
+    <a href="#features" aria-label="What you get"></a>
+  </nav>
+
   <main id="main">
-    <!-- Hero: the one focal point is the sentence plus a real results screen -->
-    <section class="hero" id="top">
-      <div class="wrap">
-        <h1>Choose the right AI model, tested on your own questions.</h1>
-        <p class="lead">
-          Mosen sends the same questions to several AI models, has an AI judge rate every answer,
-          and recommends the model with the best balance of quality, speed and cost.
-        </p>
-        <figure class="shot shot-hero">
+    <!-- 1. Opening: dark, brand glow behind the real product -->
+    <section class="slide hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <img class="hero-logo" src="assets/mosen-512.png" width="72" height="72" alt="">
+          <h1>Choose the right AI model, tested on <span class="grad">your own questions</span>.</h1>
+          <p class="lead">
+            Mosen sends the same questions to several AI models, has an AI judge rate every answer,
+            and recommends the model with the best balance of quality, speed and cost.
+          </p>
+          <p class="name-note">Mosen = <b>MO</b>del + <b>SEN</b>taku (選択), Japanese for "choice".</p>
+        </div>
+        <figure class="browser hero-shot">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mosen</span></div>
           <img src="assets/screens/results-overview.png" width="1440" height="900" fetchpriority="high"
                alt="Mosen results page: a recommendation card naming GPT-OSS 120B, summary figures, and a table comparing four models by quality, speed, tokens and cost.">
-          <figcaption>A finished benchmark: four models, five questions about a sample HR policy.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- The problem, with one concrete example -->
-    <section class="section" aria-labelledby="why-title">
+    <!-- 2. The problem, with one concrete example -->
+    <section class="slide" id="why" aria-labelledby="why-title">
       <div class="wrap split">
-        <h2 id="why-title">Public rankings don't answer your question.</h2>
+        <div>
+          <p class="kicker">Why it matters</p>
+          <h2 id="why-title">Public rankings don't answer <span class="grad">your</span> question.</h2>
+        </div>
         <div class="prose">
           <p>
             AI models differ a lot in quality, speed and price, and the order changes with the task.
@@ -65,67 +84,83 @@
       </div>
     </section>
 
-    <!-- How it works: four real steps, screenshots alternate sides -->
-    <section class="section alt" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">How it works</h2>
-        <ol class="steps">
-          <li class="step">
-            <div class="step-text">
-              <span class="step-no">1</span>
-              <h3>Pick the models to compare</h3>
-              <p>Choose between 2 and 10 models from providers such as OpenAI, Google, Groq and Mistral.
-                 Any model a provider offers can be added from a list.</p>
-            </div>
-            <figure class="shot">
-              <img src="assets/screens/select-models.png" width="1210" height="900" loading="lazy"
-                   alt="Model selection: model cards grouped by provider, four of them ticked.">
-            </figure>
-          </li>
-          <li class="step flip">
-            <div class="step-text">
-              <span class="step-no">2</span>
-              <h3>Add your questions, and your document</h3>
-              <p>Type the questions or upload them from Excel, with an optional expected answer for each.
-                 You can also attach a reference document such as a company policy (PDF, Word or text):
-                 every model then answers only from it.</p>
-            </div>
-            <figure class="shot">
-              <img src="assets/screens/questions-and-document.png" width="1100" height="1099" loading="lazy"
-                   alt="Question step: five questions with expected answers, an uploaded employee handbook, and the choice of checking answers against the document.">
-            </figure>
-          </li>
-          <li class="step text-only">
-            <div class="step-text">
-              <span class="step-no">3</span>
-              <h3>Run</h3>
-              <p>Every question goes to every model. The run continues on the server, so you can leave the
-                 page; Mosen tells you when it has finished. Speed, tokens and cost are recorded for each answer.</p>
-            </div>
-          </li>
-          <li class="step">
-            <div class="step-text">
-              <span class="step-no">4</span>
-              <h3>Compare and decide</h3>
-              <p>An AI judge rates each answer on five criteria. Mosen then recommends one model and says why:
-                 among the models close to the best quality, the one with the best speed and cost,
-                 preferring models with no failed answers.</p>
-            </div>
-            <figure class="shot">
-              <img src="assets/screens/evaluation-matrix.png" width="1100" height="290" loading="lazy"
-                   alt="Evaluation matrix: scores per criterion for four models, from 4.0 to 5.0, and the number of hallucinations.">
-            </figure>
-          </li>
-        </ol>
+    <!-- 3. Step 1 -->
+    <section class="slide alt" id="how" aria-labelledby="how-title">
+      <div class="wrap step">
+        <div class="step-text">
+          <p class="kicker" id="how-title">How it works</p>
+          <span class="step-no">1</span>
+          <h2>Pick the models to compare</h2>
+          <p>Choose between 2 and 10 models from providers such as OpenAI, Google, Groq and Mistral.
+             Any model a provider offers can be added from a list.</p>
+        </div>
+        <figure class="browser">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mosen</span></div>
+          <img src="assets/screens/select-models.png" width="1210" height="900" loading="lazy"
+               alt="Model selection: model cards grouped by provider, four of them ticked.">
+        </figure>
       </div>
     </section>
 
-    <!-- The AI judge: the real criteria and weights -->
-    <section class="section" id="judge" aria-labelledby="judge-title">
-      <div class="wrap">
-        <h2 id="judge-title">The AI judge, and its guardrails</h2>
-        <p class="section-lead">Every answer is scored from 1 to 5 on five criteria. The overall score weights them as shown.</p>
+    <!-- 4. Step 2 -->
+    <section class="slide" id="step-2" aria-labelledby="step-2-title">
+      <div class="wrap step flip">
+        <div class="step-text">
+          <p class="kicker">How it works</p>
+          <span class="step-no">2</span>
+          <h2 id="step-2-title">Add your questions, and your document</h2>
+          <p>Type the questions or upload them from Excel, with an optional expected answer for each.
+             You can also attach a reference document such as a company policy (PDF, Word or text):
+             every model then answers only from it.</p>
+        </div>
+        <figure class="browser">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mosen</span></div>
+          <img src="assets/screens/questions-and-document.png" width="1100" height="1099" loading="lazy"
+               alt="Question step: five questions with expected answers, an uploaded employee handbook, and the choice of checking answers against the document.">
+        </figure>
+      </div>
+    </section>
 
+    <!-- 5. Steps 3 and 4 -->
+    <section class="slide alt" id="step-3" aria-labelledby="step-3-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <div class="pair">
+          <div class="step-text">
+            <span class="step-no">3</span>
+            <h2 id="step-3-title">Run</h2>
+            <p>Every question goes to every model. The run continues on the server, so you can leave the
+               page; Mosen tells you when it has finished. Speed, tokens and cost are recorded for each answer.</p>
+          </div>
+          <div class="step-text">
+            <span class="step-no">4</span>
+            <h2>Compare and decide</h2>
+            <p>An AI judge rates each answer on five criteria. Mosen then recommends one model and says why:
+               among the models close to the best quality, the one with the best speed and cost,
+               preferring models with no failed answers.</p>
+          </div>
+        </div>
+        <figure class="browser wide">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mosen</span></div>
+          <img src="assets/screens/evaluation-matrix.png" width="1100" height="290" loading="lazy"
+               alt="Evaluation matrix: scores per criterion for four models, from 4.0 to 5.0, and the number of hallucinations.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. Brand band: the one gradient section -->
+    <section class="slide band" id="decision" aria-labelledby="decision-title">
+      <div class="wrap band-inner">
+        <h2 id="decision-title">From a pile of answers to one clear decision.</h2>
+        <p>Every model, every question, scored the same way, with the reasons written down.</p>
+      </div>
+    </section>
+
+    <!-- 7. The AI judge: the real criteria and weights -->
+    <section class="slide" id="judge" aria-labelledby="judge-title">
+      <div class="wrap">
+        <p class="kicker">The AI judge</p>
+        <h2 id="judge-title">Scored on five criteria, with <span class="grad">guardrails</span>.</h2>
         <div class="judge">
           <table class="criteria">
             <caption class="sr-only">Evaluation criteria and their weights</caption>
@@ -147,20 +182,15 @@
             <li><b>You have the last word.</b> You can change the score of any criterion; your score replaces the judge's.</li>
           </ul>
         </div>
-
-        <figure class="shot shot-wide">
-          <img src="assets/screens/answer-rated.png" width="998" height="236" loading="lazy"
-               alt="One rated answer: the AI judge gave 5 out of 5, with a score per criterion and buttons to re-rate each criterion from 1 to 5.">
-          <figcaption>One answer, its scores, and the buttons to re-rate it.</figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- Features: grouped list, not identical cards -->
-    <section class="section alt" id="features" aria-labelledby="features-title">
+    <!-- 8. Features -->
+    <section class="slide alt" id="features" aria-labelledby="features-title">
       <div class="wrap split features">
         <div>
-          <h2 id="features-title">What you get</h2>
+          <p class="kicker">What you get</p>
+          <h2 id="features-title">Everything you need to choose.</h2>
           <dl class="feature-list">
             <div><dt>A clear recommendation</dt><dd>One model, with the reasons, and a note when the test is small.</dd></div>
             <div><dt>Quality, speed and cost side by side</dt><dd>Per model and per answer, with charts. Costs in US dollars or ringgit.</dd></div>
@@ -171,19 +201,40 @@
             <div><dt>Three languages</dt><dd>English, Bahasa Melayu and Mandarin, in light or dark mode.</dd></div>
           </dl>
         </div>
-        <figure class="shot">
+        <figure class="browser">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mosen</span></div>
           <img src="assets/screens/dashboard.png" width="1210" height="900" loading="lazy"
                alt="Mosen Dashboard: totals across benchmarks, a table of the models used most, and charts of response time and rating.">
         </figure>
       </div>
     </section>
-
   </main>
 
   <footer class="site-foot">
-    <div class="wrap foot-row">
-      <span class="brand small"><img src="assets/mosen-180.png" width="20" height="20" alt=""><span>Mosen</span></span>
-    </div>
+    <span class="brand small"><img src="assets/mosen-180.png" width="20" height="20" alt=""><span>Mosen</span></span>
+    <p>&copy; 2026 Mosen</p>
   </footer>
+
+  <script>
+    // Side dots: highlight the slide in view (the page still works without this)
+    (function () {
+      var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'))
+      if (!('IntersectionObserver' in window) || dots.length === 0) return
+      var byId = {}
+      dots.forEach(function (d) { byId[d.getAttribute('href').slice(1)] = d })
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return
+          dots.forEach(function (d) { d.removeAttribute('aria-current') })
+          var dot = byId[e.target.id]
+          if (dot) dot.setAttribute('aria-current', 'true')
+        })
+      }, { threshold: 0.55 })
+      Object.keys(byId).forEach(function (id) {
+        var el = document.getElementById(id)
+        if (el) io.observe(el)
+      })
+    })()
+  </script>
 </body>
 </html>
