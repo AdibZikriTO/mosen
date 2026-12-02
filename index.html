@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mosen: choose the right AI model with your own questions</title>
+  <meta name="description" content="Mosen sends the same questions to several AI models, has an AI judge rate every answer, and recommends the model with the best balance of quality, speed and cost.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/mosen-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/mosen-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#top" aria-label="Mosen, back to top">
+        <img src="assets/mosen-180.png" width="28" height="28" alt="">
+        <span>Mosen</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#judge">The AI judge</a>
+        <a href="#features">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the one focal point is the sentence plus a real results screen -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Choose the right AI model, tested on your own questions.</h1>
+        <p class="lead">
+          Mosen sends the same questions to several AI models, has an AI judge rate every answer,
+          and recommends the model with the best balance of quality, speed and cost.
+        </p>
+        <figure class="shot shot-hero">
+          <img src="assets/screens/results-overview.png" width="1440" height="900" fetchpriority="high"
+               alt="Mosen results page: a recommendation card naming GPT-OSS 120B, summary figures, and a table comparing four models by quality, speed, tokens and cost.">
+          <figcaption>A finished benchmark: four models, five questions about a sample HR policy.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- The problem, with one concrete example -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="wrap split">
+        <h2 id="why-title">Public rankings don't answer your question.</h2>
+        <div class="prose">
+          <p>
+            AI models differ a lot in quality, speed and price, and the order changes with the task.
+            A model that tops a public leaderboard can still get your own work wrong.
+          </p>
+          <p class="example">
+            Most companies give 15 days of annual leave. If yours gives 20, a model answering from
+            general knowledge will say 15. Mosen checks which models answer from <em>your</em>
+            document instead, and flags the ones that make things up.
+          </p>
+          <p>
+            So the useful test is not "which model is best?" but "which model is best at our questions,
+            at a price and speed we accept?" That is the test Mosen runs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works: four real steps, screenshots alternate sides -->
+    <section class="section alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-text">
+              <span class="step-no">1</span>
+              <h3>Pick the models to compare</h3>
+              <p>Choose between 2 and 10 models from providers such as OpenAI, Google, Groq and Mistral.
+                 Any model a provider offers can be added from a list.</p>
+            </div>
+            <figure class="shot">
+              <img src="assets/screens/select-models.png" width="1210" height="900" loading="lazy"
+                   alt="Model selection: model cards grouped by provider, four of them ticked.">
+            </figure>
+          </li>
+          <li class="step flip">
+            <div class="step-text">
+              <span class="step-no">2</span>
+              <h3>Add your questions, and your document</h3>
+              <p>Type the questions or upload them from Excel, with an optional expected answer for each.
+                 You can also attach a reference document such as a company policy (PDF, Word or text):
+                 every model then answers only from it.</p>
+            </div>
+            <figure class="shot">
+              <img src="assets/screens/questions-and-document.png" width="1100" height="1099" loading="lazy"
+                   alt="Question step: five questions with expected answers, an uploaded employee handbook, and the choice of checking answers against the document.">
+            </figure>
+          </li>
+          <li class="step text-only">
+            <div class="step-text">
+              <span class="step-no">3</span>
+              <h3>Run</h3>
+              <p>Every question goes to every model. The run continues on the server, so you can leave the
+                 page; Mosen tells you when it has finished. Speed, tokens and cost are recorded for each answer.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <span class="step-no">4</span>
+              <h3>Compare and decide</h3>
+              <p>An AI judge rates each answer on five criteria. Mosen then recommends one model and says why:
+                 among the models close to the best quality, the one with the best speed and cost,
+                 preferring models with no failed answers.</p>
+            </div>
+            <figure class="shot">
+              <img src="assets/screens/evaluation-matrix.png" width="1100" height="290" loading="lazy"
+                   alt="Evaluation matrix: scores per criterion for four models, from 4.0 to 5.0, and the number of hallucinations.">
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- The AI judge: the real criteria and weights -->
+    <section class="section" id="judge" aria-labelledby="judge-title">
+      <div class="wrap">
+        <h2 id="judge-title">The AI judge, and its guardrails</h2>
+        <p class="section-lead">Every answer is scored from 1 to 5 on five criteria. The overall score weights them as shown.</p>
+
+        <div class="judge">
+          <table class="criteria">
+            <caption class="sr-only">Evaluation criteria and their weights</caption>
+            <thead><tr><th scope="col">Criterion</th><th scope="col">What it checks</th><th scope="col" class="num">Weight</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td>Facts are correct; nothing is invented.</td><td class="num"><span class="weight" style="--w:35">35%</span></td></tr>
+              <tr><th scope="row">Relevance</th><td>It answers what was asked.</td><td class="num"><span class="weight" style="--w:20">20%</span></td></tr>
+              <tr><th scope="row">Completeness</th><td>It covers what a good answer needs.</td><td class="num"><span class="weight" style="--w:20">20%</span></td></tr>
+              <tr><th scope="row">Instruction following</th><td>It respects the requested format, length and language.</td><td class="num"><span class="weight" style="--w:15">15%</span></td></tr>
+              <tr><th scope="row">Clarity</th><td>It is well organised and easy to follow.</td><td class="num"><span class="weight" style="--w:10">10%</span></td></tr>
+            </tbody>
+          </table>
+
+          <ul class="guards">
+            <li><b>Checked against your truth.</b> Facts are compared with your expected answer or your document, not with the judge's own memory.</li>
+            <li><b>Evidence required.</b> Every point taken off must be backed by a quote from the answer, or by what is missing from it.</li>
+            <li><b>Hallucinations flagged.</b> Invented or contradicting claims are listed and always lower accuracy.</li>
+            <li><b>Failures count.</b> An answer that failed (an error or a timeout) counts as 1, so an unreliable model cannot look good.</li>
+            <li><b>You have the last word.</b> You can change the score of any criterion; your score replaces the judge's.</li>
+          </ul>
+        </div>
+
+        <figure class="shot shot-wide">
+          <img src="assets/screens/answer-rated.png" width="998" height="236" loading="lazy"
+               alt="One rated answer: the AI judge gave 5 out of 5, with a score per criterion and buttons to re-rate each criterion from 1 to 5.">
+          <figcaption>One answer, its scores, and the buttons to re-rate it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Features: grouped list, not identical cards -->
+    <section class="section alt" id="features" aria-labelledby="features-title">
+      <div class="wrap split features">
+        <div>
+          <h2 id="features-title">What you get</h2>
+          <dl class="feature-list">
+            <div><dt>A clear recommendation</dt><dd>One model, with the reasons, and a note when the test is small.</dd></div>
+            <div><dt>Quality, speed and cost side by side</dt><dd>Per model and per answer, with charts. Costs in US dollars or ringgit.</dd></div>
+            <div><dt>Reports to share</dt><dd>Export any benchmark as PDF, Excel, CSV, JSON or Markdown.</dd></div>
+            <div><dt>A Dashboard over time</dt><dd>All your benchmarks together, most used models first.</dd></div>
+            <div><dt>Private accounts</dt><dd>Sign in with email and password; each person sees only their own benchmarks.</dd></div>
+            <div><dt>Your own API keys</dt><dd>Use shared keys, or add your own for any provider, so costs go to your account.</dd></div>
+            <div><dt>Three languages</dt><dd>English, Bahasa Melayu and Mandarin, in light or dark mode.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot">
+          <img src="assets/screens/dashboard.png" width="1210" height="900" loading="lazy"
+               alt="Mosen Dashboard: totals across benchmarks, a table of the models used most, and charts of response time and rating.">
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <span class="brand small"><img src="assets/mosen-180.png" width="20" height="20" alt=""><span>Mosen</span></span>
+    </div>
+  </footer>
+</body>
+</html>
