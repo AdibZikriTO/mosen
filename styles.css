@@ -100,6 +100,20 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 10px 12px; border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center;
 }
 .site-nav a:hover { color: #F2F4F8; background: rgb(255 255 255 / 0.08); }
+.head-actions { display: flex; align-items: center; gap: 12px; }
+
+/* "Open Mosen": the one call to action (header and opening slide, both on dark navy) */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border-radius: 8px; background: #2563EB; color: #fff;
+  font-weight: 600; font-size: 16px; text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.btn:hover { background: #1D4ED8; }
+.btn:focus-visible { outline-color: #93B4FF; border-radius: 8px; }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14.5px; }
+.hero-cta { margin: 6px 0 22px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 
 /* Slides */
 .slide { padding: calc(var(--head-h) + 56px) 0 72px; border-top: 1px solid var(--bd); }
